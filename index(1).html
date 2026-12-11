@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mehfil Bites · Cookies worth gathering over</title>
+<meta name="claude:search" content="Website for Mehfil Bites, a small-batch home cookie bakery in Alpharetta, Georgia. Browse four cookies, add singles, half dozens or dozens to a cart, or build a mixed box by dragging cookies into slots. Dark red, gold and cream cozy look; 10% of orders go to humanitarian aid for Palestine.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Pinyon+Script&display=swap">
+<style>
+:root{--bg:#2b0707;--bg2:#3a1010;--card:#451818;--line:#6b3a2a;--gold:#e0b65a;--cream:#f8ecd7;--mute:#d9bfa3;--wine:#561b1d;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--cream);font:400 17px/1.6 "DM Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:500;margin:0;line-height:1.1}
+.script{font-family:"Pinyon Script","Snell Roundhand",cursive}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px dashed var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:78px}
+.logo{font-size:2.3rem;color:var(--gold)}
+nav{display:flex;gap:36px;letter-spacing:.12em;font-size:.92rem;color:var(--mute)}
+nav a:hover{color:var(--gold)}
+.pill{border:1px solid var(--gold);color:var(--gold);background:none;border-radius:99px;padding:10px 22px}
+.pill:hover{background:rgba(224,182,90,.12)}
+.gold{background:var(--gold);color:var(--bg);border:0;border-radius:99px;font-weight:500;padding:16px 34px}
+.gold:hover{filter:brightness(1.08)}
+.gold:disabled{opacity:.4;cursor:not-allowed}
+.hero{background:radial-gradient(ellipse at 75% 40%,#4a1618,var(--bg) 65%);padding:110px 0 100px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.eyebrow{letter-spacing:.3em;color:var(--gold);font-size:.9rem}
+.hero h1{font-size:clamp(2.8rem,7vw,5.2rem);margin:22px 0 18px}
+.hero h1 em{color:var(--gold)}
+.hero p{max-width:520px;color:var(--mute);font-size:1.2rem;margin:0 0 32px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.ph{border:2px dashed var(--line);background:var(--card);border-radius:14px;display:grid;place-items:center;color:var(--mute);letter-spacing:.14em;font-size:.85rem;overflow:hidden}
+.hero .ph{aspect-ratio:1;max-width:420px;justify-self:center;width:100%}
+.hero .ph svg{width:62%;height:auto}
+.banner{background:var(--wine);border-block:1px solid var(--line);text-align:center;padding:16px 20px;font-size:.98rem}
+section{padding:90px 0}
+.title{text-align:center;margin-bottom:48px}
+.title h2{font-size:clamp(2.2rem,5vw,3.4rem)}
+.title p{color:var(--mute);margin:12px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:26px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card .ph{border:0;border-bottom:2px dashed var(--line);border-radius:0;aspect-ratio:1/.95}
+.card .ph svg{width:44%;height:auto}
+.card .body{padding:24px;display:flex;flex-direction:column;gap:14px;flex:1}
+.card h3{font-size:1.5rem}
+.card p{margin:0;color:var(--mute);font-size:.98rem;line-height:1.5}
+.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:auto}
+.sizes div,.sizes button{text-align:center;background:none;border:1px solid var(--line);border-radius:8px;padding:10px 4px;font-size:.85rem;line-height:1.3}
+.sizes button[aria-pressed=true]{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+.card .gold{width:100%}
+.build{background:var(--bg2);border-block:2px dashed var(--line)}
+.modes{display:flex;gap:10px;justify-content:center;margin-bottom:34px;flex-wrap:wrap}
+.modes button{background:none;border:1px solid var(--line);border-radius:99px;padding:10px 24px}
+.modes button[aria-pressed=true]{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+.boxwrap{background:#e9d3a8;border-radius:18px;padding:16px;max-width:420px;margin:0 auto 18px;box-shadow:inset 0 0 0 4px #d6b97f}
+.slots{display:grid;gap:8px;grid-template-columns:repeat(3,1fr)}
+.slots.s13{grid-template-columns:repeat(5,1fr)}
+.slot{aspect-ratio:1;border:2px dashed #8a5a3a;border-radius:50%;background:rgba(86,27,29,.12);display:grid;place-items:center;transition:.15s;padding:0}
+.slot.over{background:rgba(86,27,29,.35);transform:scale(1.06)}
+.slot svg{width:86%;height:auto}
+.slot[draggable=true]{cursor:grab}
+.bonus{grid-column:1/-1;text-align:center;color:#561b1d;font-size:.9rem;font-weight:500}
+.tray{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px;border:2px dashed var(--line);border-radius:14px;max-width:420px;margin:0 auto}
+.tray.over{background:var(--card)}
+.chip{flex:1 1 70px;max-width:92px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center;cursor:grab;user-select:none}
+.chip:hover{border-color:var(--gold)}
+.chip svg{width:44px;height:44px;pointer-events:none}
+.chip b{display:block;font-weight:500;font-size:.72rem;line-height:1.25;margin-top:4px}
+.chip small{color:var(--gold);font-size:.7rem}
+.status{text-align:center;margin:16px 0 14px;color:var(--mute)}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.story{background:var(--cream);color:var(--bg)}
+.story .wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.story .ph{aspect-ratio:4/5;background:#471818;color:#d9bfa3}
+.story .script{font-size:3.4rem;color:#561b1d;line-height:1}
+.def{letter-spacing:.2em;font-size:.8rem;color:#7a5a4e;margin:6px 0 26px}
+.story h2{font-size:2.6rem;margin-bottom:18px}
+.story p{color:#561b1d}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,260px);gap:20px;max-width:1100px;margin:0 auto}
+.gal .ph:first-child{grid-row:span 2}
+footer{border-top:1px solid var(--line);text-align:center;padding:50px 20px;color:var(--mute)}
+footer .script{color:var(--gold);font-size:2.4rem;display:block}
+footer a{color:var(--gold);text-decoration:underline}
+.drawer{position:fixed;inset:0 0 0 auto;width:min(420px,100%);background:var(--bg2);border-left:1px solid var(--line);z-index:40;transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column;padding:calc(22px + env(safe-area-inset-top,0px)) 22px calc(22px + env(safe-area-inset-bottom,0px))}
+.drawer.open{transform:none}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:30;opacity:0;pointer-events:none;transition:.25s}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer h2{font-size:1.8rem;margin-bottom:16px}
+.items{flex:1;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.item{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
+.item small{display:block;color:var(--mute);line-height:1.4}
+.item button{background:none;border:0;color:var(--gold);font-size:.85rem;text-decoration:underline;padding:0}
+.total{display:flex;justify-content:space-between;font-size:1.2rem;padding:16px 0 4px;border-top:1px dashed var(--line);margin-top:12px}
+.aid{color:var(--mute);font-size:.85rem;margin:0 0 14px}.samp{margin-top:26px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:22px 28px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}.samp svg{width:84px;height:84px;flex:none}.samp .st{flex:1 1 240px}.samp h3{font-size:1.5rem}.samp p{margin:4px 0 0;color:var(--mute)}.sub{display:flex;justify-content:space-between;color:var(--mute);font-size:.95rem;padding-top:12px}.sub+.sub{padding-top:2px}.total{border-top:0;padding-top:8px;margin-top:0}.sums{border-top:1px dashed var(--line);margin-top:12px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--gold);color:var(--bg);padding:12px 22px;border-radius:99px;opacity:0;transition:.25s;z-index:50;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:820px){nav{display:none}.hero .wrap,.story .wrap{grid-template-columns:1fr}.hero{padding:60px 0}.hero .ph{max-width:260px}.gal{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:200px}.gal .ph:first-child{grid-row:auto;grid-column:span 2}.slots.s13{grid-template-columns:repeat(4,1fr)}.story .wrap{gap:36px}section{padding:64px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a href="#top" class="logo script" aria-label="Mehfil home">Mehfil</a>
+  <nav><a href="#shop">SHOP</a><a href="#build">BUILD A BOX</a><a href="#story">OUR STORY</a><a href="#gallery">GALLERY</a></nav>
+  <button class="pill" id="cartBtn">Cart (<span id="cnt">0</span>)</button>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+  <div>
+    <div class="eyebrow">ALPHARETTA, GA · SMALL BATCH</div>
+    <h1>Cookies worth <em>gathering</em> over.</h1>
+    <p>Chocolate chip, frosted sugar, brownie and Biscoff, baked fresh for your next mehfil.</p>
+    <div class="btns"><a class="gold" href="#shop">Order cookies</a><a class="pill" href="#story" style="padding:16px 34px">Our story</a></div>
+  </div>
+  <div class="ph" id="heroPh">PHOTO</div>
+</div></div>
+<div class="banner">♡ 10% of every order goes to humanitarian aid for Palestine 🇵🇸</div>
+
+<section id="shop"><div class="wrap">
+  <div class="title"><h2>The menu</h2><p>Order online. Pick up on your chosen day, or get local home delivery. Prices shown before tax.</p></div>
+  <div class="grid" id="menu"></div>
+  <div class="samp"><svg id="sampSvg" viewBox="0 0 100 100" aria-hidden="true"></svg><div class="st"><h3>The Sampler · $4.00</h3><p>Can’t pick? Try a quarter of each cookie: chocolate chip, frosted sugar, brownie and Biscoff.</p></div><button class="gold" id="sampBtn">Add sampler to cart</button></div>
+</div></section>
+
+<section id="build" class="build"><div class="wrap">
+  <div class="title"><h2>Build your box</h2><p>Mix any cookies you like. Drag them into the box, or tap to fill the next spot.</p></div>
+  <div class="modes" id="modes">
+    <button data-n="6" aria-pressed="true">Half dozen · $19.99</button>
+    <button data-n="13" aria-pressed="false">Dozen + 1 free · $32.99</button>
+  </div>
+  <div class="boxwrap"><div class="slots" id="slots"></div></div>
+  <div class="tray" id="tray" aria-label="Cookie tray"></div>
+  <div class="status" id="status"></div>
+  <div class="actions"><button class="pill" id="clear">Empty the box</button><button class="gold" id="addBox" disabled>Add box to cart</button></div>
+</div></section>
+
+<section id="story" class="story"><div class="wrap">
+  <div class="ph">PHOTO</div>
+  <div>
+    <div class="script">mehfil</div>
+    <div class="def">(N.) A GATHERING OF FRIENDS, MUSIC AND FOOD</div>
+    <h2>Baked for the gathering.</h2>
+    <p>Mehfil Bites is a home bakery in Alpharetta, Georgia, baked by Simmi. Every batch is made for full tables, late-night chai and the people you love most.</p>
+    <p>Because a gathering means everyone, 10% of proceeds go to humanitarian aid for Palestine.</p>
+  </div>
+</div></section>
+
+<section id="gallery"><div class="wrap">
+  <div class="title"><h2>From our kitchen</h2></div>
+  <div class="gal"><div class="ph">PHOTO</div><div class="ph">PHOTO</div><div class="ph">PHOTO</div><div class="ph">PHOTO</div><div class="ph">PHOTO</div></div>
+</div></section>
+</main>
+
+<footer>
+  <span class="script">Mehfil</span>
+  Follow along and message us on <a href="https://www.instagram.com/mehfilbitesatl" target="_blank" rel="noopener">@mehfilbitesatl</a><br>
+  Baked by Simmi in Alpharetta, GA
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Cart">
+  <h2>Your cart</h2>
+  <div class="items" id="items"></div>
+  <div class="sums"><div class="sub"><span>Subtotal</span><span id="sub">$0.00</span></div><div class="sub"><span>Tax</span><span>Calculated at checkout</span></div></div>
+  <p class="aid" id="aid" style="margin-top:14px"></p>
+  <a class="gold" id="checkout" target="_blank" rel="noopener" style="text-align:center">Check out</a>
+  <button class="pill" id="closeCart" style="margin-top:10px">Keep browsing</button>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const COOKIES=[
+ {id:'cc',name:'Chocolate Chip',desc:'Classic, chewy, loaded with chocolate.',c:'#c98a4b',d:'#3b1a0e'},
+ {id:'fs',name:'Frosted Sugar Cookie',desc:'Soft sugar cookie with sweet frosting.',c:'#f2d9b0',d:'#e58fa0'},
+ {id:'br',name:'Brownie Cookie',desc:'Fudgy brownie in cookie form.',c:'#4a2416',d:'#9a6a48'},
+ {id:'bi',name:'Biscoff',desc:'Spiced cookie butter, caramelized crunch.',c:'#b5733a',d:'#ecc489'}];
+const SIZES={single:{label:'Single',n:1,p:3.5},half:{label:'Half dozen',n:6,p:19.99},dozen:{label:'Dozen + 1 free',n:13,p:32.99}};
+const $=s=>document.querySelector(s), money=v=>'$'+v.toFixed(2);
+const dots=[[30,34],[62,28],[44,52],[72,58],[28,68],[56,74],[80,40]];
+function cookie(c){return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="${c.c}" stroke="rgba(0,0,0,.25)" stroke-width="3"/>${dots.map(([x,y],i)=>`<circle cx="${x+(i%2?3:-2)}" cy="${y}" r="${5+i%3}" fill="${c.d}"/>`).join('')}</svg>`}
+const byId=id=>COOKIES.find(c=>c.id===id);
+$('#heroPh').insertAdjacentHTML('afterbegin',cookie(COOKIES[0]));
+
+/* cart */
+/* Shopify setup. domain: your store address (like yourstore.myshopify.com). Variant IDs: the numbers from each product variant in Shopify admin. Anything left blank sends checkout to your Instagram instead. */
+const SHOP={domain:'shop.mehfilbitesatl.shop',v:{cc:{single:'',half:'',dozen:''},fs:{single:'',half:'',dozen:''},br:{single:'',half:'',dozen:''},bi:{single:'',half:'',dozen:''}},box:{half:'',dozen:''},sampler:''};
+const IG='https://www.instagram.com/mehfilbitesatl';
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),1800)}
+let cart=[];
+function addCart(name,detail,price,vid,note){const f=cart.find(i=>i.name===name&&i.detail===detail);f?f.q++:cart.push({name,detail,price,vid,note,q:1});renderCart();toast('Added to cart')}
+function checkoutUrl(){
+  if(!SHOP.domain||!cart.length||cart.some(i=>!i.vid))return IG;
+  const m={};cart.forEach(i=>m[i.vid]=(m[i.vid]||0)+i.q);
+  const notes=cart.filter(i=>i.note).map(i=>`${i.q} × ${i.name}: ${i.note}`).join(' | ');
+  return `https://${SHOP.domain}/cart/${Object.entries(m).map(([v,q])=>v+':'+q).join(',')}`+(notes?`?note=${encodeURIComponent(notes)}`:'');
+}
+function renderCart(){
+  $('#cnt').textContent=cart.reduce((a,i)=>a+i.q,0);
+  const t=cart.reduce((a,i)=>a+i.q*i.price,0);
+  $('#items').innerHTML=cart.length?cart.map((i,k)=>`<div class="item"><div><b>${i.q} × ${i.name}</b>${i.detail?`<small>${i.detail}</small>`:''}<button data-k="${k}">Remove</button></div><span>${money(i.q*i.price)}</span></div>`).join(''):'<p style="color:var(--mute)">Your cart is empty. Pick a cookie to get started.</p>';
+  $('#sub').textContent=money(t);
+  $('#aid').textContent=t?`About ${money(t*.1)} of this order goes to humanitarian aid for Palestine.`:'';
+  $('#checkout').href=checkoutUrl();
+}
+$('#items').onclick=e=>{const k=e.target.dataset.k;if(k!==undefined){cart.splice(+k,1);renderCart()}};
+const openCart=o=>{$('#drawer').classList.toggle('open',o);$('#scrim').classList.toggle('open',o)};
+$('#cartBtn').onclick=()=>openCart(true);$('#closeCart').onclick=$('#scrim').onclick=()=>openCart(false);
+
+/* menu */
+$('#menu').innerHTML=COOKIES.map(c=>`<article class="card" data-id="${c.id}"><div class="ph">${cookie(c)}</div><div class="body"><h3>${c.name}</h3><p>${c.desc}</p>
+<div class="sizes">${Object.entries(SIZES).map(([k,s],i)=>`<button data-s="${k}" aria-pressed="${i==0}">${s.label}<br>${money(s.p)}</button>`).join('')}</div>
+<button class="gold">Add to cart</button></div></article>`).join('');
+
+$('#menu').onclick=e=>{
+  const card=e.target.closest('.card');if(!card)return;
+  const sb=e.target.closest('.sizes button');
+  if(sb){card.querySelectorAll('.sizes button').forEach(b=>b.setAttribute('aria-pressed',b===sb));return}
+  if(e.target.closest('.gold')){const c=byId(card.dataset.id),k=card.querySelector('[aria-pressed=true]').dataset.s,s=SIZES[k];addCart(c.name,s.label+(s.n>1?` (${s.n} cookies)`:''),s.p,SHOP.v[c.id][k])}
+};
+
+/* box builder */
+let N=6,box=Array(N).fill(null);
+function setN(n){N=n;box=Array(n).fill(null);renderBox()}
+$('#modes').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#modes button').forEach(x=>x.setAttribute('aria-pressed',x===b));setN(+b.dataset.n)};
+function renderBox(){
+  const sl=$('#slots');sl.className='slots'+(N==13?' s13':'');
+  sl.innerHTML=box.map((id,i)=>`<button class="slot" data-i="${i}" ${id?`draggable="true" aria-label="${byId(id).name}, tap to remove"`:`aria-label="Empty spot ${i+1}"`}>${id?cookie(byId(id)):''}</button>`).join('')+(N==13?'<div class="bonus">Your 13th cookie is on us.</div>':'');
+  $('#tray').innerHTML=COOKIES.map(c=>`<div class="chip" draggable="true" data-id="${c.id}" tabindex="0" role="button" aria-label="Add ${c.name}">${cookie(c)}<b>${c.name}</b><small>${box.filter(x=>x===c.id).length} in box</small></div>`).join('');
+  const f=box.filter(Boolean).length;
+  $('#status').textContent=f==N?'Your box is full. Ready to go!':`${f} of ${N} cookies. ${N-f} spot${N-f>1?'s':''} left.`;
+  $('#addBox').disabled=f<N;
+}
+function fill(id){const i=box.indexOf(null);if(i>-1){box[i]=id;renderBox()}else toast('The box is full')}
+$('#tray').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)fill(c.dataset.id)});
+$('#tray').addEventListener('keydown',e=>{const c=e.target.closest('.chip');if(c&&(e.key=='Enter'||e.key==' ')){e.preventDefault();fill(c.dataset.id);document.querySelector(`.chip[data-id="${c.dataset.id}"]`).focus()}});
+$('#slots').addEventListener('click',e=>{const s=e.target.closest('.slot');if(s&&box[s.dataset.i]){box[s.dataset.i]=null;renderBox()}});
+document.addEventListener('dragstart',e=>{const c=e.target.closest&&e.target.closest('.chip,.slot[draggable]');if(!c)return;e.dataTransfer.setData('text/plain',c.classList.contains('chip')?'t:'+c.dataset.id:'s:'+c.dataset.i);e.dataTransfer.effectAllowed='move'});
+document.addEventListener('dragover',e=>{const t=e.target.closest&&e.target.closest('.slot,#tray');if(t){e.preventDefault();t.classList.add('over')}});
+document.addEventListener('dragleave',e=>{const t=e.target.closest&&e.target.closest('.slot,#tray');if(t)t.classList.remove('over')});
+document.addEventListener('drop',e=>{
+  const t=e.target.closest&&e.target.closest('.slot,#tray');if(!t)return;e.preventDefault();
+  const [k,v]=e.dataTransfer.getData('text/plain').split(':');
+  if(t.id==='tray'){if(k==='s'){box[+v]=null}}
+  else{const i=+t.dataset.i;if(k==='t')box[i]=v;else if(k==='s'&&+v!==i){[box[i],box[+v]]=[box[+v],box[i]]}}
+  renderBox();
+});
+$('#clear').onclick=()=>setN(N);
+$('#addBox').onclick=()=>{
+  const cnt={};box.forEach(id=>cnt[id]=(cnt[id]||0)+1);
+  const detail=COOKIES.filter(c=>cnt[c.id]).map(c=>`${cnt[c.id]} ${c.name}`).join(', ');
+  addCart(N==6?'Custom half dozen':'Custom dozen + 1 free',detail,N==6?SIZES.half.p:SIZES.dozen.p,N==6?SHOP.box.half:SHOP.box.dozen,detail);setN(N);openCart(true)
+};
+const QP=['M50 50L50 6A44 44 0 0 1 94 50Z','M50 50L94 50A44 44 0 0 1 50 94Z','M50 50L50 94A44 44 0 0 1 6 50Z','M50 50L6 50A44 44 0 0 1 50 6Z'];
+$('#sampSvg').innerHTML=QP.map((d,i)=>`<path d="${d}" fill="${COOKIES[i].c}" stroke="#2b0707" stroke-width="3"/>`).join('');
+$('#sampBtn').onclick=()=>addCart('Cookie Sampler','A quarter of each: Chocolate Chip, Frosted Sugar, Brownie, Biscoff',4,SHOP.sampler);
+renderBox();renderCart();
+</script>
+</body>
+</html>
