@@ -4,7 +4,7 @@ const here=(location.pathname.split('/').pop()||'index').replace('.html','');
 document.body.insertAdjacentHTML('afterbegin',`<header><div class="wrap"><a href="index.html" class="logo script" aria-label="Mehfil Bites home">Mehfil</a><nav>${PAGES.map(([h,t])=>`<a href="${h}"${h.replace('.html','')===here?' class="on"':''}>${t}</a>`).join('')}</nav><button class="pill" id="cartBtn">Cart (<span id="cnt">0</span>)</button></div></header>`);
 document.body.insertAdjacentHTML('beforeend',`<footer>
   <div class="cols">
-    <div><span class="script">Mehfil</span>A small, home-run bakery in Alpharetta, GA. Baked by Simmi for full tables and the people you love most.</div>
+    <div><span class="script">Mehfil</span>A small, home-run bakery in Alpharetta, GA. Baked by Simra for full tables and the people you love most.</div>
     <div><h4>Explore</h4><a href="menu.html">Menu</a><a href="build.html">Build a box</a><a href="events.html">Events &amp; catering</a><a href="story.html">Our story</a></div>
     <div><h4>Contact</h4><a href="https://www.instagram.com/mehfilbitesatl" target="_blank" rel="noopener">@mehfilbitesatl</a><a href="contact.html">Questions</a><span>Alpharetta, GA</span></div>
   </div>
