@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Build a box · Mehfil Bites</title>
+<meta name="description" content="Build your own half dozen or dozen box by dragging your favorite cookies into place.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section id="build" class="build"><div class="wrap">
+  <div class="title"><h2>Build your box</h2><p>Pick a size, then drag cookies into the box, or just tap them. Mix any flavors you like.</p></div>
+  <div class="modes" id="modes">
+    <button data-n="6" aria-pressed="true">Half dozen · $19.99</button>
+    <button data-n="13" aria-pressed="false">12 + 1 free · $32.99</button>
+  </div>
+  <p class="lead" id="promoNote" style="text-align:center;margin:-14px 0 24px"></p>
+  <div class="boxwrap"><div class="slots" id="slots"></div></div>
+  <div class="tray" id="tray" aria-label="Cookie tray"></div>
+  <div class="status" id="status"></div>
+  <div class="actions"><button class="pill" id="surprise">Surprise me</button><button class="pill" id="clear">Empty the box</button><button class="gold" id="addBox" disabled>Add box to cart</button></div>
+</div></section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
