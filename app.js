@@ -1,10 +1,10 @@
 /* Shared header, footer and cart drawer, added to every page. Edit the page list here to change the menu everywhere. */
-const PAGES=[['menu.html','Menu'],['build.html','Build a box'],['story.html','Our story'],['events.html','Events'],['gallery.html','Gallery'],['contact.html','Contact']];
+const PAGES=[['menu.html','Menu'],['build.html','Build a box'],['story.html','Our story'],['events.html','Events'],['contact.html','Contact']];
 const here=(location.pathname.split('/').pop()||'index').replace('.html','');
 document.body.insertAdjacentHTML('afterbegin',`<header><div class="wrap"><a href="index.html" class="logo script" aria-label="Mehfil Bites home">Mehfil</a><nav>${PAGES.map(([h,t])=>`<a href="${h}"${h.replace('.html','')===here?' class="on"':''}>${t}</a>`).join('')}</nav><button class="pill" id="cartBtn">Cart (<span id="cnt">0</span>)</button></div></header>`);
 document.body.insertAdjacentHTML('beforeend',`<footer>
   <div class="cols">
-    <div><span class="script">Mehfil</span>A small, home-run bakery in Alpharetta, GA. Baked by Simra for full tables and the people you care about most.</div>
+    <div><span class="script">Mehfil</span>A small, home-run bakery in Alpharetta, GA. Baked by Simra for full tables and the people you love most. <b>Everything we bake is halal.</b></div>
     <div><h4>Explore</h4><a href="menu.html">Menu</a><a href="build.html">Build a box</a><a href="events.html">Events &amp; catering</a><a href="story.html">Our story</a></div>
     <div><h4>Contact</h4><a href="https://www.instagram.com/mehfilbitesatl" target="_blank" rel="noopener">@mehfilbitesatl</a><a href="contact.html">Questions</a><span>Alpharetta, GA</span></div>
   </div>
@@ -25,7 +25,8 @@ const COOKIES=[
  {id:'cc',name:'Chocolate Chip',desc:'Classic, chewy, loaded with chocolate.',c:'#c98a4b',d:'#3b1a0e'},
  {id:'fs',name:'Frosted Sugar Cookie',desc:'Soft sugar cookie with sweet frosting.',c:'#f2d9b0',d:'#e58fa0'},
  {id:'br',name:'Brownie Cookie',desc:'Fudgy brownie in cookie form.',c:'#4a2416',d:'#9a6a48'},
- {id:'bi',name:'Biscoff',desc:'Spiced cookie butter, caramelized crunch.',c:'#b5733a',d:'#ecc489'}];
+ {id:'bi',name:'Biscoff',desc:'Spiced cookie butter, caramelized crunch.',c:'#b5733a',d:'#ecc489'},
+ {id:'sm',name:'S’mores',desc:'Toasted marshmallow, chocolate, graham crunch.',c:'#c08a4a',d:'#fff3dc'}];
 const SIZES={single:{label:'Single',n:1,p:3.5},half:{label:'Half dozen',n:6,p:19.99},dozen:{label:'Dozen + 1 free',n:13,p:32.99}};
 /* One script runs on every page. A missing element returns a harmless stand-in, so page-specific code simply does nothing elsewhere. */
 const NONE=new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>'':(k==='value'||k==='textContent'||k==='innerHTML'?'':(k==='dataset'?{}:NONE)),set:()=>true,apply:()=>NONE});
@@ -37,6 +38,7 @@ function cookie(c){
   let top='';
   if(c.id==='fs')top=`<circle cx="50" cy="49" r="31" fill="${c.d}"/><circle cx="46" cy="44" r="22" fill="#fff" opacity=".12"/>`+spr.map(([x,y,r,f])=>`<rect x="${x}" y="${y}" width="7" height="2.4" rx="1.2" fill="${f}" transform="rotate(${r} ${x+3.5} ${y+1.2})"/>`).join('');
   else if(c.id==='br')top=`<path d="M24 46Q38 40 50 50T78 46M30 66Q44 58 58 68M52 28Q58 38 52 48" stroke="${c.d}" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/><ellipse cx="38" cy="58" rx="7" ry="4.5" fill="#2a120a" opacity=".55" transform="rotate(-20 38 58)"/><ellipse cx="64" cy="36" rx="6" ry="4" fill="#2a120a" opacity=".55" transform="rotate(25 64 36)"/><ellipse cx="68" cy="64" rx="5" ry="3.5" fill="#fff" opacity=".12"/>`;
+  else if(c.id==='sm')top=`<g fill="${c.d}"><circle cx="45" cy="46" r="11"/><circle cx="72" cy="66" r="10"/><circle cx="50" cy="76" r="7"/></g><g fill="#4a2414"><rect x="62" y="36" width="14" height="11" rx="2"/><rect x="33" y="62" width="13" height="10" rx="2"/></g>`;
   else if(c.id==='bi')top=`<path d="M22 44Q38 30 52 42T80 40M24 60Q40 48 54 60T78 58" stroke="${c.d}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/>`+dots.map(([x,y])=>`<circle cx="${x+2}" cy="${y+4}" r="1.6" fill="${c.d}"/>`).join('');
   else top=dots.map(([x,y,r],i)=>`<ellipse cx="${x+(i%2?3:-2)}" cy="${y}" rx="${6+i%3}" ry="${4.5+i%2}" fill="${c.d}" transform="rotate(${r} ${x} ${y})"/>`).join('');
   return `<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="52" cy="58" rx="44" ry="40" fill="rgba(0,0,0,.28)"/><path d="${edge}" fill="${c.c}" stroke="rgba(0,0,0,.3)" stroke-width="2.4"/><circle cx="44" cy="42" r="32" fill="#fff" opacity=".1"/>${top}</svg>`}
@@ -46,7 +48,7 @@ $('#heroArch').innerHTML=[[0,'k1'],[1,'k2'],[3,'k3'],[2,'k4']].map(([i,k])=>`<di
 
 /* cart */
 /* Shopify setup. domain: your store address (like yourstore.myshopify.com). Variant IDs: the numbers from each product variant in Shopify admin. Anything left blank sends checkout to your Instagram instead. */
-const SHOP={domain:'shop.mehfilbitesatl.shop',v:{cc:{single:'69673441001696',half:'69673441034464',dozen:'69673441067232'},fs:{single:'69673457647840',half:'69673457680608',dozen:'69673457713376'},br:{single:'69673467281632',half:'69673467314400',dozen:'69673467347168'},bi:{single:'69673472852192',half:'69673472884960',dozen:'69673472917728'}},box:{half:'69673483731168',dozen:'69673484320992'},sampler:'69673493561568',rush:'69775836545248'};
+const SHOP={domain:'shop.mehfilbitesatl.shop',v:{sm:{single:'70122310107360',half:'70122310140128',dozen:'70122310172896'},cc:{single:'69673441001696',half:'69673441034464',dozen:'69673441067232'},fs:{single:'69673457647840',half:'69673457680608',dozen:'69673457713376'},br:{single:'69673467281632',half:'69673467314400',dozen:'69673467347168'},bi:{single:'69673472852192',half:'69673472884960',dozen:'69673472917728'}},box:{half:'69673483731168',dozen:'69673484320992'},sampler:'69673493561568',rush:'69775836545248'};
 const IG='https://www.instagram.com/mehfilbitesatl';
 const SOLD_OUT=[]; /* cookies that are sold out this week, e.g. ['br'] for Brownie. ids: cc, fs, br, bi */
 /* Ordering rules, change anytime. Order by Tuesday 11:59 PM (Georgia time) for that Saturday; Wednesday or later gets the next Saturday. rushHours = notice needed for a rush order. If you change rushFee, also change the price of the "Rush Order Fee" product in Shopify so they match. blackout = dates you can't do, like ['2026-12-25']. maxDays = how far ahead they can book. times = the time choices. */
@@ -119,7 +121,7 @@ const openCart=o=>{$('#drawer').classList.toggle('open',o);$('#scrim').classList
 $('#cartBtn').onclick=()=>openCart(true);$('#closeCart').onclick=$('#scrim').onclick=()=>openCart(false);
 
 /* menu */
-$('#menu').innerHTML=COOKIES.map(c=>`<article class="card${SOLD_OUT.includes(c.id)?' out':''}" data-id="${c.id}"><div class="ph">${cookie(c)}</div><div class="body"><h3>${c.name}</h3><p>${c.desc}</p><div class="sizes">${Object.entries(SIZES).map(([k,s],i)=>`<button data-s="${k}" aria-pressed="${i==0}">${s.label}<br>${money(s.p)}<small>${s.n>1?s.n+' cookies'+(k==='dozen'?' · limited time':''):'1 cookie'}</small></button>`).join('')}</div>
+$('#menu').innerHTML=COOKIES.map(c=>`<article class="card${SOLD_OUT.includes(c.id)?' out':''}" data-id="${c.id}"><div class="ph">${cookie(c)}</div><div class="body"><h3>${c.name}</h3><p>${c.desc}</p>${c.id==='sm'?'<p class="tag">♡ Halal, like everything we bake</p>':''}<div class="sizes">${Object.entries(SIZES).map(([k,s],i)=>`<button data-s="${k}" aria-pressed="${i==0}">${k==='single'?'Single':k==='half'?'6 pack':'12 + 1<small>Limited time</small>'}</button>`).join('')}</div>
 <button class="gold"${SOLD_OUT.includes(c.id)?' disabled':''}>${SOLD_OUT.includes(c.id)?'Sold out':'Add to cart'}</button></div></article>`).join('');
 
 $('#menu').onclick=e=>{
@@ -186,9 +188,46 @@ try{closed=sessionStorage.getItem('mehfil.cd')===shown}catch(e){}
 function tick(){
   const w=week();
   if(w.date!==shown){shown=w.date;closed=false;buildWhen();renderCart()}
-  $('#cdBy').textContent=w.by;const due=$('#due'),txt=`<b>Order by ${w.by} at 11:59 PM</b> for pickup ${w.label}`;if(due.dataset.t!==txt){due.dataset.t=txt;due.innerHTML=txt}
+  $('#cdBy').textContent=w.by;const due=$('#due'),txt=`<b>Order by ${w.by} at 11:59 PM</b> for pickup ${w.label}`;if(due.dataset.t!==txt){due.dataset.t=txt;due.innerHTML=`<span>${txt}</span><button id="dueX" aria-label="Hide order deadline">×</button>`}
   $('#cdDay').textContent=w.label;$('#cdTime').textContent=clock(w.left);$('#cd').hidden=closed;
   $('#leadNote').textContent=`Order in the next ${clock(w.left)} for pickup ${w.label}.`;
 }
 $('#cdX').onclick=()=>{closed=true;try{sessionStorage.setItem('mehfil.cd',shown)}catch(e){}tick()};
 tick();setInterval(tick,1000);
+
+/* Phones: slide the top bar up a little while scrolling down. */
+let lastY=scrollY;
+addEventListener('scroll',()=>{const h=$('header'),y=scrollY;if(Math.abs(y-lastY)<8)return;
+  h.style.transform=innerWidth<=860&&y>lastY&&y>120?`translateY(-${Math.max(0,$('header nav').offsetTop-8)}px)`:'';lastY=y},{passive:true});
+
+/* "Added" feedback on the button that was tapped. */
+document.addEventListener('click',e=>{const b=e.target.closest('.card .gold, #sampBtn');if(!b||b.dataset.t)return;
+  b.dataset.t=b.textContent;b.textContent='Added ✓';setTimeout(()=>{b.textContent=b.dataset.t;delete b.dataset.t},1200)});
+
+/* Motion: sections glide in, taps ripple, the cart count bumps, a gold line tracks scrolling. */
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!calm&&'IntersectionObserver' in window){
+  const io=new IntersectionObserver(list=>list.filter(x=>x.isIntersecting).forEach((x,i)=>{
+    x.target.style.transitionDelay=i*80+'ms';x.target.classList.add('in');io.unobserve(x.target);
+    setTimeout(()=>{x.target.classList.remove('rv','in');x.target.style.transitionDelay=''},900+i*80)}),{rootMargin:'0px 0px -40px'});
+  document.querySelectorAll('.title,.card,.mini a,.cards .c,.steps>div,.samp,.size').forEach(el=>{el.classList.add('rv');io.observe(el)});
+  document.addEventListener('pointerdown',e=>{const b=e.target.closest('.gold,.pill,.sizes button,.modes button');if(!b||b.disabled)return;
+    const r=b.getBoundingClientRect(),d=document.createElement('i');d.className='rip';
+    d.style.left=e.clientX-r.left+'px';d.style.top=e.clientY-r.top+'px';
+    if(getComputedStyle(b).position==='static')b.style.position='relative';
+    b.style.overflow='hidden';b.appendChild(d);setTimeout(()=>d.remove(),600)});
+  new MutationObserver(()=>$('#cartBtn').animate([{transform:'scale(1)'},{transform:'scale(1.18)'},{transform:'scale(1)'}],350)).observe($('#cnt'),{childList:true,characterData:true,subtree:true});
+}
+document.body.insertAdjacentHTML('beforeend','<div id="prog" aria-hidden="true"></div>');
+addEventListener('scroll',()=>{$('#prog').style.transform=`scaleX(${scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)})`},{passive:true});
+
+/* The add button shows the price of the size picked. */
+const priceTag=card=>{const b=card.querySelector('.gold'),k=card.querySelector('[aria-pressed=true]')?.dataset.s;if(!b||!k)return;const t='Add · '+money(SIZES[k].p);if(b.dataset.t){b.dataset.t=t;return}const changed=b.textContent!==t&&b.textContent.startsWith('Add ·');b.textContent=t;
+  if(changed&&!calm)b.animate([{opacity:.2,letterSpacing:'.04em'},{opacity:1,letterSpacing:'normal'}],{duration:350,easing:'ease-out'})};
+document.querySelectorAll('#menu .card').forEach(priceTag);
+document.addEventListener('click',e=>{const b=e.target.closest('#menu .sizes button');if(b)priceTag(b.closest('.card'))});
+
+/* Hide the order deadline for this visit. It comes back the next time the site is opened. */
+const hideDue=()=>{$('#due').hidden=true;closed=true;$('#cd').hidden=true};
+try{if(sessionStorage.getItem('mehfil.due'))hideDue()}catch(e){}
+$('#due').addEventListener('click',e=>{if(e.target.id!=='dueX')return;hideDue();try{sessionStorage.setItem('mehfil.due','1')}catch(e){}});
